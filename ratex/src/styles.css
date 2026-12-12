@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;800&display=swap');
+
+/* To add a theme: copy one block, change the colors, then add it to `themes` in converter.ts */
+:root, [data-theme='blue'] { --bg: #040f2f; --glow: #081a45; --panel: #ffffff0f; --text: #f5f7ff; --muted: #aab8de; --accent: #e48b10; }
+[data-theme='noir'] { --bg: #050505; --glow: #212121; --panel: #ffffff10; --text: #f7f4ee; --muted: #aaa59c; --accent: #e48b10; }
+[data-theme='wine'] { --bg: #26060f; --glow: #641a33; --panel: #ffffff10; --text: #fff3f0; --muted: #d9a9b1; --accent: #e48b10; }
+[data-theme='forest'] { --bg: #061c16; --glow: #14503d; --panel: #ffffff0f; --text: #f1f8f1; --muted: #a3c4b4; --accent: #e48b10; }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  color: var(--text);
+  background: radial-gradient(ellipse at 50% 0, var(--glow), var(--bg) 70%) fixed var(--bg);
+}

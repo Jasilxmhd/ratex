@@ -1,0 +1,79 @@
+.greeting {
+  position: fixed;
+  z-index: 2;
+  top: 15%;
+  left: 5%;
+  width: min(90vw, 30rem);
+  text-align: left;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+h2 {
+  margin: 0;
+  font: italic 400 2.4rem 'Instrument Serif', serif;
+  color: #bdb5ba;
+}
+
+p {
+  margin: 0.5rem 0 0;
+  color: #d5e4f8;
+  font-size: 0.95rem;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .greeting {
+    top: 12%;
+    left: 4%;
+    width: 85vw;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .greeting {
+    top: 10%;
+    left: 5%;
+    width: 90%;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+    line-height: 1.2;
+  }
+
+  p {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 360px) {
+  .greeting {
+    top: 8%;
+    left: 5%;
+    width: 90%;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  p {
+    font-size: 0.75rem;
+  }
+}

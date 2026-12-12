@@ -1,0 +1,101 @@
+
+<main class="screen">
+  <header>
+    <span class="brand">RateX</span>
+
+    <nav aria-label="Theme">
+      @for (t of themes; track t.id) {
+        <button
+          type="button"
+          [class]="'dot ' + t.id"
+          [attr.aria-pressed]="theme() === t.id"
+          [attr.aria-label]="t.label"
+          [title]="t.label"
+          (click)="theme.set(t.id)">
+        </button>
+      }
+    </nav>
+
+    <time>
+      {{ now() | date: 'EEEE, d MMMM y' }}<br />
+      {{ now() | date: 'h:mm:ss a' }}
+    </time>
+  </header>
+
+  <!-- Greeting -->
+  @if (showGreeting()) {
+    <div class="greeting" role="status">
+      <h2>Hey Liya, {{ greeting() }}</h2>
+      <p>Hope today treats you as beautifully as you deserve.</p>
+    </div>
+  }
+
+  <h6>Between <em>Two Currencies</em></h6>
+
+  <section class="half from">
+    <!-- <label for="from">You have</label> -->
+
+    <select id="from" [ngModel]="from()"
+      (ngModelChange)="from.set($event)">
+      @for (c of countries(); track c.country) {
+        <option [value]="c.country">
+          {{ c.name }} ({{ c.code }})
+        </option>
+      }
+    </select>
+
+    <input
+      aria-label="Amount"
+      type="number"
+      min="0"
+      [ngModel]="amount()"
+      (ngModelChange)="amount.set($event)"
+    />
+
+    <p>{{ currencyName(fromCode()) }}</p>
+  </section>
+
+  <button
+    type="button"
+    class="swap"
+    (click)="swap()"
+    aria-label="Swap countries">
+    ⇄
+  </button>
+
+  <section class="half to" aria-live="polite">
+    <!-- <label for="to">You get</label> -->
+
+    <select id="to" [ngModel]="to()"
+      (ngModelChange)="to.set($event)">
+      @for (c of countries(); track c.country) {
+        <option [value]="c.country">
+          {{ c.name }} ({{ c.code }})
+        </option>
+      }
+    </select>
+
+    <strong>{{ data() ? result() : '…' }}</strong>
+
+    <p>{{ currencyName(toCode()) }}</p>
+  </section>
+
+  <footer>
+    @if (error()) {
+      <span role="alert">{{ error() }}</span>
+    }
+
+    @if (data(); as d) {
+      <span>1 {{ fromCode() }} = {{ format(rate()) }} {{ toCode() }}</span>
+      <span>Published {{ d.updated | date: 'd MMM, h:mm a' }}</span>
+      <span>Checking again in {{ countdown() }}s</span>
+
+      <a [href]="googleLink()" target="_blank" rel="noopener">
+        Compare on Google
+      </a>
+
+      <span>Designed &amp; Developed by Jasil</span>
+      <span>© 2026 RateX. All rights reserved.</span>
+    }
+  </footer>
+</main>

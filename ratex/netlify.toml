@@ -1,0 +1,5 @@
+
+[build]
+  base = "ratex"
+  command = "npm run build"
+  publish = "dist/ratex/browser"
